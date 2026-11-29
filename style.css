@@ -1,0 +1,458 @@
+:root {
+    --bg-page: #f4f2f5;
+    --bg-card: #ffffff;
+    --text-main: #1f1d24;
+    --text-muted: #5e5a68;
+    --accent-green: #1b4936;
+    --accent-green-light: #e8f0ec;
+    --border-subtle: rgba(31, 29, 36, 0.08);
+    --shadow-sm: 0 2px 8px rgba(20, 16, 28, 0.04);
+    --shadow-md: 0 10px 25px rgba(20, 16, 28, 0.08);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem 1rem 4rem;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Fejléc */
+.page-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--accent-green-light);
+    color: var(--accent-green);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+}
+
+.page-header h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 0.35rem;
+}
+
+/* Fő rács elrendezés */
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+@media (min-width: 680px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wish-card--wide {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 900px) {
+    .highlighter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Általános kártya stílus */
+.wish-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wish-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.category-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: var(--bg-page);
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+}
+
+.wish-card h2 {
+    width: 100%;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+}
+
+.wish-card p {
+    /* color: var(--text-main); */
+    font-size: 0.98rem;
+}
+
+.note {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* Gomb / Link */
+.btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.65rem 1rem;
+    background-color: var(--accent-green);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 10px;
+    width: fit-content;
+    max-width: 100%;
+    transition: background-color 0.2s ease, gap 0.2s ease;
+}
+
+.btn-link:hover {
+    background-color: #133628;
+    gap: 0.75rem;
+}
+
+.back-link-wrap {
+    margin-bottom: 1.5rem;
+}
+
+.back-link-wrap .btn-link {
+    margin-top: 0;
+}
+
+/* Szövegkiemelő kártyák */
+.highlighter-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.highlighter-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.highlighter-card--given {
+    background-color: #faf8fc;
+    border-style: dashed;
+}
+
+.highlighter-card h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.highlighter-note {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background-color: var(--bg-page);
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+}
+
+.highlighter-img-wrap {
+    background-color: #f8f6fa;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    height: 170px;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.highlighter-card img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* Körömlakk szekciók */
+.polish-sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 740px) {
+    .polish-sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.polish-group {
+    background-color: #f8f6fa;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.group-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    background-color: var(--accent-green);
+    color: #ffffff;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.polish-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    width: 100%;
+}
+
+/* Körömlakk kártyák — EREDETI SZÍNEKKEL */
+.polish-card {
+    border-radius: var(--radius-md);
+    padding: 1rem 0.75rem 0.75rem;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.polish-card:hover {
+    transform: translateY(-4px);
+}
+
+#estelle {
+    background-color: #540b16;
+    color: #ffffff;
+}
+
+#greta {
+    background-color: #b8acbc;
+    color: #1f1d24;
+}
+
+#navyblue {
+    background-color: #0f1a2b;
+    color: #ffffff;
+}
+
+#cocoadust {
+    background-color: #58382f;
+    color: #ffffff;
+}
+
+.img-wrapper {
+    height: 120px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+}
+
+.polish-card img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+}
+
+.polish-name {
+    width: 100%;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background-color: rgba(0, 0, 0, 0.28);
+    color: #ffffff;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Könyv / ISBN blokk — kompakt, szigorúan korlátozott borítómérettel */
+.wish-card.book-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+}
+
+@media (min-width: 640px) {
+    .wish-card.book-card {
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+.book-cover-wrap {
+    background-color: #f8f6fa;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 175px;
+    margin: 0 auto;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    .book-cover-wrap {
+        width: 140px;
+        height: 185px;
+    }
+}
+
+.book-card img.book-cover,
+.book-cover {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(20, 16, 28, 0.12);
+    transition: transform 0.2s ease;
+}
+
+.book-card:hover .book-cover {
+    transform: scale(1.03);
+}
+
+.book-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.book-content .card-header {
+    margin-bottom: 0.25rem;
+}
+
+.book-content h2 {
+    width: auto;
+    margin-top: 0;
+}
+
+.isbn-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-green);
+    background-color: var(--accent-green-light);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    width: fit-content;
+}
+
+.book-quote {
+    margin-top: 0.25rem;
+    padding: 0.75rem 1rem;
+    background-color: #faf9fc;
+    border-left: 3px solid var(--accent-green);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.98rem;
+    color: var(--text-main);
+    min-width: 0;
+}
+
+.lang-tag {
+    font-weight: 700;
+    color: var(--accent-green);
+    background-color: var(--accent-green-light);
+    padding: 0.1rem 0.4rem;
+    border-radius: 5px;
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Kívánságlista</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <header class="page-header">
+                <span class="badge">Személyes gyűjtemény</span>
+                <h1>Kívánságlista</h1>
+                <p class="subtitle">Apróságok, könyvek és árnyalatok, amiknek nagyon örülnék</p>
+            </header>
+
+            <main class="wishlist-grid">
+                <!-- 1. Kártya: Szövegkiemelő tartó -->
+                <article class="wish-card">
+                    <div class="card-header">
+                        <span class="category-tag">Írószer</span>
+                        <h2>Szövegkiemelő tartó</h2>
+                    </div>
+                    <p>
+                        Egy új kis tartókát rendkívül értékes szövegkiemelő babócáimnak.
+                        <span class="note">(Mivel sok színem van, óvatosan, ha újat vesztek/veszel!)</span>
+                    </p>
+                    <a href="szovegkiemelo.html" class="btn-link">
+                        <span>Kattints ide, hogy lásd milyen kiemelőim vannak</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </article>
+
+                <!-- 2. Kártya: Körömlakkok (Teljes szélességű kiemelt blokk) -->
+                <article class="wish-card wish-card--wide">
+                    <div class="card-header">
+                        <span class="category-tag">Szépségápolás</span>
+                        <h2>Új körömlakkok</h2>
+                    </div>
+                    <p>Kellene új körömlakk, mert kevés van (tönkrement az egész).</p>
+
+                    <div class="polish-sections">
+                        <!-- Eddigi körömlakkok -->
+                        <section class="polish-group">
+                            <h3 class="group-title">Eddigi körömlakkjaim</h3>
+                            <div class="polish-grid">
+                                <div class="polish-card" id="estelle">
+                                    <div class="img-wrapper">
+                                        <img
+                                            src="https://moyra.hu/wp-content/uploads/2018/12/M1-01-02-00-0907_Gel-Look-907.png"
+                                            alt="Moyra Gel Look 907 Estelle"
+                                        />
+                                    </div>
+                                    <p class="polish-name">N˚907 ESTELLE</p>
+                                </div>
+
+                                <div class="polish-card" id="greta">
+                                    <div class="img-wrapper">
+                                        <img
+                                            src="https://moyra.hu/wp-content/uploads/2022/01/M1-01-02-00-1040_Moyra-Gel-Look-koromlakk-1040_Greta.png"
+                                            alt="Moyra Gel Look 1040 Greta"
+                                        />
+                                    </div>
+                                    <p class="polish-name">N˚1040 GRETA</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Kívánt körömlakkok -->
+                        <section class="polish-group">
+                            <h3 class="group-title">Szeretnék</h3>
+                            <div class="polish-grid">
+                                <div class="polish-card" id="navyblue">
+                                    <div class="img-wrapper">
+                                        <img
+                                            src="https://moyra.hu/wp-content/uploads/2022/01/M1-01-02-00-1044_Moyra-Gel-Look-koromlakk-1044_Devon.png"
+                                            alt="Moyra Gel Look Navy Blue"
+                                        />
+                                    </div>
+                                    <p class="polish-name">Navy Blue</p>
+                                </div>
+
+                                <div class="polish-card" id="cocoadust">
+                                    <div class="img-wrapper">
+                                        <img
+                                            src="https://moyra.hu/wp-content/uploads/2018/12/M1-01-02-00-0917_Gel-Look-917.png"
+                                            alt="Moyra Gel Look Chocolate Plum"
+                                        />
+                                    </div>
+                                    <p class="polish-name">Chocolate Plum</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </article>
+
+                <!-- 3. Kártya: Füzet -->
+                <article class="wish-card">
+                    <div class="card-header">
+                        <span class="category-tag">Papír-írószer</span>
+                        <h2>Vonalas füzet</h2>
+                    </div>
+                    <p>Egy szép vonalas füzetet.</p>
+                </article>
+
+                <!-- 4. Kártya: Sapka -->
+                <article class="wish-card">
+                    <div class="card-header">
+                        <span class="category-tag">Kiegészítő</span>
+                        <h2>Bojtos sapka</h2>
+                    </div>
+                    <p>Szeretnék egy új sapit, ami illik a kabátomhoz. Bojtosat.</p>
+                </article>
+
+                <!-- 5. Kártya: Könyv -->
+                <article class="wish-card wish-card--wide book-card">
+                    <div class="book-cover-wrap">
+                        <img
+                            src="https://api.nyelvkonyvbolt.hu/v1/media/serve/91388c7675d728780bb2f24dc976d1f173e343a5c4e01d9a47f1d8a51e41067c/product-cover.jpg"
+                            alt="PONS Holland nyelvkönyv borítóképe"
+                            class="book-cover"
+                        />
+                    </div>
+                    <div class="book-content">
+                        <div class="card-header">
+                            <span class="category-tag">Könyv &amp; Nyelvtanulás</span>
+                            <h2>Holland nyelvkönyv</h2>
+                            <span class="isbn-badge">ISBN: 978-615-582-476-0</span>
+                        </div>
+                        <blockquote class="book-quote">
+                            „Mert a <span class="lang-tag">holland</span> a <span class="lang-tag">német</span> és az
+                            <span class="lang-tag">angol</span> keveréke. 70%-a a szavaknak a németből kikövetkeztethető hallásból.”
+                        </blockquote>
+                    </div>
+                </article>
+            </main>
+        </div>
+    </body>
+</html>
